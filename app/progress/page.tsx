@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -22,7 +23,6 @@ export default function ProgressPage() {
   const { subjects } = useSubjects();
 
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const savedTasks = localStorage.getItem("studyTasks");
@@ -34,8 +34,6 @@ export default function ProgressPage() {
         setTasks([]);
       }
     }
-
-    setLoaded(true);
   }, []);
 
   const totalSubjects = subjects.length;
@@ -148,4 +146,137 @@ export default function ProgressPage() {
           Subject Completion
         </h2>
 
-        <p className="mb-6 text-sm text-gray-
+        <p className="mb-6 text-sm text-gray-500">
+          Track how many subjects you have completed.
+        </p>
+
+        <div className="mb-3 flex justify-between text-sm">
+          <span className="font-medium text-gray-600">
+            Overall Completion
+          </span>
+
+          <span className="font-bold text-blue-600">
+            {subjectProgress}%
+          </span>
+        </div>
+
+        <div className="h-3 w-full overflow-hidden rounded-full bg-gray-100">
+          <div
+            className="h-full rounded-full bg-blue-500 transition-all duration-500"
+            style={{ width: `${subjectProgress}%` }}
+          />
+        </div>
+
+        <p className="mt-3 text-sm text-gray-500">
+          {completedSubjects} of {totalSubjects} subjects completed
+        </p>
+
+        <div className="mt-6 space-y-4">
+
+          {subjects.length === 0 ? (
+            <p className="text-sm text-gray-400">
+              No subjects added yet.
+            </p>
+          ) : (
+            subjects.map((subject) => (
+              <div key={subject.id}>
+
+                <div className="mb-2 flex justify-between">
+                  <span className="text-sm font-medium text-gray-700">
+                    {subject.name}
+                  </span>
+
+                  <span
+                    className={`text-sm font-medium ${
+                      subject.completed
+                        ? "text-green-600"
+                        : "text-orange-500"
+                    }`}
+                  >
+                    {subject.completed ? "Completed" : "Pending"}
+                  </span>
+                </div>
+
+                <div className="h-2 w-full rounded-full bg-gray-100">
+                  <div
+                    className={`h-2 rounded-full ${
+                      subject.completed
+                        ? "bg-green-500"
+                        : "bg-blue-400"
+                    }`}
+                    style={{
+                      width: subject.completed ? "100%" : "0%",
+                    }}
+                  />
+                </div>
+
+              </div>
+            ))
+          )}
+
+        </div>
+      </section>
+
+      {/* Task Progress */}
+      <section className="mb-8 rounded-2xl bg-white p-6 shadow-sm">
+
+        <h2 className="mb-2 text-lg font-bold text-gray-800">
+          Task Completion
+        </h2>
+
+        <p className="mb-6 text-sm text-gray-500">
+          Monitor your completed and pending study tasks.
+        </p>
+
+        <div className="mb-3 flex justify-between text-sm">
+          <span className="font-medium text-gray-600">
+            Task Progress
+          </span>
+
+          <span className="font-bold text-purple-600">
+            {taskProgress}%
+          </span>
+        </div>
+
+        <div className="h-3 w-full overflow-hidden rounded-full bg-gray-100">
+          <div
+            className="h-full rounded-full bg-purple-500 transition-all duration-500"
+            style={{ width: `${taskProgress}%` }}
+          />
+        </div>
+
+        <div className="mt-4 flex justify-between text-sm text-gray-500">
+          <span>Completed: {completedTasks}</span>
+          <span>Pending: {tasks.length - completedTasks}</span>
+        </div>
+
+      </section>
+
+      {/* Study Duration */}
+      <section className="rounded-2xl bg-white p-6 shadow-sm">
+
+        <h2 className="mb-3 text-lg font-bold text-gray-800">
+          Total Study Duration
+        </h2>
+
+        <div className="flex items-center gap-3">
+          <div className="rounded-xl bg-blue-100 p-3 text-blue-600">
+            <Clock size={25} />
+          </div>
+
+          <div>
+            <p className="text-2xl font-bold text-gray-800">
+              {hours}h {minutes}m
+            </p>
+
+            <p className="text-sm text-gray-500">
+              Total planned study duration
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  );
+}

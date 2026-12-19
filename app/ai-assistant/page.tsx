@@ -1,12 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSubjects } from "../context/SubjectContext";
 import {
   Sparkles,
-  Clock,
-  CalendarDays,
-  BookOpen,
   Brain,
 } from "lucide-react";
 
@@ -15,12 +12,25 @@ export default function AIAssistantPage() {
 
   const [hours, setHours] = useState("3");
   const [examDate, setExamDate] = useState("");
+  const [today, setToday] = useState("");
   const [difficultSubject, setDifficultSubject] = useState("");
   const [goal, setGoal] = useState("");
 
   const [plan, setPlan] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const date = new Date();
+
+    const localDate = [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0"),
+    ].join("-");
+
+    setToday(localDate);
+  }, []);
 
   async function generatePlan() {
     if (!examDate || !goal.trim()) {
@@ -77,7 +87,6 @@ export default function AIAssistantPage() {
   return (
     <main className="min-h-screen bg-gray-50 p-5 sm:p-8">
 
-      {/* Heading */}
       <div className="mb-8">
         <div className="mb-3 flex items-center gap-3">
           <div className="rounded-xl bg-indigo-100 p-3 text-indigo-600">
@@ -94,9 +103,7 @@ export default function AIAssistantPage() {
         </p>
       </div>
 
-      {/* AI Information */}
       <div className="mb-8 rounded-2xl bg-indigo-600 p-6 text-white">
-
         <div className="flex items-center gap-3">
           <Brain size={28} />
 
@@ -110,10 +117,8 @@ export default function AIAssistantPage() {
           structured study schedule based on your subjects,
           available time and academic goals.
         </p>
-
       </div>
 
-      {/* Input Form */}
       <section className="mb-8 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
 
         <h2 className="mb-6 text-lg font-bold text-gray-800">
@@ -122,7 +127,6 @@ export default function AIAssistantPage() {
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
-          {/* Subjects */}
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-700">
               Your Subjects
@@ -143,7 +147,6 @@ export default function AIAssistantPage() {
             </div>
           </div>
 
-          {/* Available Hours */}
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-700">
               Available Study Hours Per Day
@@ -163,7 +166,6 @@ export default function AIAssistantPage() {
             </select>
           </div>
 
-          {/* Exam Date */}
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-700">
               Upcoming Exam Date
@@ -172,13 +174,12 @@ export default function AIAssistantPage() {
             <input
               type="date"
               value={examDate}
-              min={new Date().toLocaleDateString("en-CA")}
+              min={today || undefined}
               onChange={(e) => setExamDate(e.target.value)}
               className="w-full rounded-xl border border-gray-200 p-3 text-gray-800 outline-none focus:border-indigo-500"
             />
           </div>
 
-          {/* Difficult Subject */}
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-700">
               Subject You Find Difficult
@@ -201,7 +202,6 @@ export default function AIAssistantPage() {
 
         </div>
 
-        {/* Study Goal */}
         <div className="mt-5">
           <label className="mb-2 block text-sm font-medium text-gray-700">
             Your Study Goal
@@ -216,7 +216,6 @@ export default function AIAssistantPage() {
           />
         </div>
 
-        {/* Generate Button */}
         <button
           onClick={generatePlan}
           disabled={loading}
@@ -235,7 +234,6 @@ export default function AIAssistantPage() {
 
       </section>
 
-      {/* AI Generated Plan */}
       {plan && (
         <section className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm">
 
